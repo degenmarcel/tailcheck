@@ -143,7 +143,7 @@ const describe = (a: Alert) =>
 
 bot.command("alert", async (ctx) => {
   const [address = "", kind = "", value = ""] = ctx.match.trim().split(/\s+/);
-  const target = Number(value);
+const target = Number(value.replace(/^\$/, ""));
   if (
     !ADDRESS.test(address) ||
     (kind !== "above" && kind !== "below" && kind !== "liquidity") ||
